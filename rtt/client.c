@@ -6,7 +6,8 @@
 
 //      |_TEMA_DE_CASA_|: Estudar camada de aplicação !!!!!!!
 
-const char remote_ip[] = "192.168.1.6";
+const char remote_ip[] = "10.34.57.126";
+const int remote_port = 8080;
 
 int main() {
     WSADATA wsa;
@@ -23,29 +24,28 @@ int main() {
 
     server.sin_addr.s_addr = inet_addr(remote_ip);
     server.sin_family = AF_INET;
-    server.sin_port = htons(8080);
+    server.sin_port = htons(remote_port);
 
-    connect(sock, (struct sockaddr*)&server, sizeof(server));
+    if(connect(sock, (struct sockaddr*)&server, sizeof(server)) != 0){
+        printf("erro ao conectar");
+        return -1;
+    }
 
     printf("Conectado ao servidor!\n");
 
-    while (1) {
-        printf("Cliente: ");
-        fgets(buffer, sizeof(buffer), stdin);
+    int tam = recv(sock, buffer, sizeof(buffer), 0);
+    
+    buffer[tam] = '\0';
 
-        send(sock, buffer, strlen(buffer), 0);
-
-        memset(buffer, 0, sizeof(buffer));
-        recv(sock, buffer, sizeof(buffer), 0);
-
-        printf("Servidor: %s\n", buffer);
-
-        if( strcmp(buffer, "cls") == 0)
-            system("cls");
-    }
-
+    send(sock, buffer, strlen(buffer), 0);
+    printf(".\n");
+    
+    // memset(buffer, 0, sizeof(buffer));
+    
+    
     closesocket(sock);
     WSACleanup();
-
+    
     return 0;
 }
+//mpi - ferramente de programação
