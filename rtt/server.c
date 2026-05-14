@@ -14,6 +14,7 @@ double get_time() {
 }
 
 int main() {
+    
     WSADATA wsa;
     SOCKET server_fd, client_fd;
     struct sockaddr_in server, client;
@@ -62,7 +63,7 @@ int main() {
     double end = get_time();
 
 
-    printf("Tempo total de resposta (TTR): %.3f\n", end - start);
+    printf("Tempo total de resposta (TTR): %.3fs\n", end - start);
 
     printf("-> %s", buffer);
 

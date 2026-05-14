@@ -54,43 +54,28 @@ typedef struct FileRequest {
 #define BlockSize 1024
 
 
+typedef enum ResposnseCode {
+    Success = 0,
+    FileNotFound = 1,
+    InvalidRequest = 2,
+    ServerError = 3
+} ResposnseCode;
+
+typedef struct FileResponse {
+    uint64_t fileSize;
+    char block[BlockSize];
+
+    ResposnseCode code;
+} FileResponse;
+
 
 int main(int argc, char* argv[]){
 
-    FILE *dst;
-    
-    if(argc < 4){
-        printf("Not enough arguments. Usage: cpy <server_ip> <file_path> <new_file_path>\n");
-        return -1;
-    }
-
-    if( !isValidIp(argv[1]) ){
-        printf("%s is not a valid server IP address.\n", argv[1]);
-        return -2;
-    }
-
-    if( !isValidPath(argv[2]) ){
-        printf("%s is not a valid source file path.\n", argv[1]);
-        return -3;
-    }
-
-    if( !isValidPath(argv[3]) ){
-        printf("%s is not a valid destination file path.\n", argv[3]);
-        return -3;
-    }
-    
-    if( (dst = fopen(argv[3], "wb")) == NULL){
-        printf("Could not open destination file %s\n", argv[3]);
-        return -5;
-    }
-
-
-    // Arquivos validados e abertos:
+    FILE *src;
 
     WSADATA wsa;
     SOCKET sock;
     struct sockaddr_in server;
-    char buffer[BlockSize];
 
     if(WSAStartup(MAKEWORD(2,2), &wsa)){
         printf("Could not initialize Winsock.\n");
@@ -142,20 +127,6 @@ int main(int argc, char* argv[]){
     #endif
 
     return 0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     printf("Copy completed successfully!\n");
